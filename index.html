@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>आचार्य सुनील जी महाराज | अयोध्या धाम - आधिकारिक पोर्टल</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Multi-State Language Switcher Styling */
+        .lang-switch-bar {
+            background: #8b0000;
+            color: #ffffff;
+            padding: 10px 15px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid #ffd700;
+        }
+        .lang-box-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        /* Google Translate Widget Overrides */
+        #google_translate_element {
+            display: inline-block !important;
+        }
+        .goog-te-gadget-simple {
+            background-color: #ffffff !important;
+            border: 1px solid #ffd700 !important;
+            padding: 4px 8px !important;
+            border-radius: 6px !important;
+            font-family: inherit !important;
+            cursor: pointer !important;
+        }
+        .goog-te-gadget-simple .goog-te-menu-value span {
+            color: #333333 !important;
+            font-weight: bold !important;
+            font-size: 13px !important;
+        }
+        .goog-te-gadget-icon { display: none !important; }
+        .goog-te-banner-frame { display: none !important; }
+        body { top: 0px !important; }
+    </style>
+</head>
+<body>
+
+    <!-- 🌐 Multi-State Google Language Bar & Dark Mode -->
+    <div class="lang-switch-bar">
+        <div class="lang-box-container">
+            <span style="font-weight: bold; font-size: 14px; color: #ffd700;">🌐 भाषा चुनें (Select Language):</span>
+            <div id="google_translate_element"></div>
+        </div>
+        <button class="lang-btn" style="background: #ffd700; color: #000; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; cursor: pointer;" onclick="toggleDarkMode()">🌙 डार्क / लाइट</button>
+    </div>
+
+    <!-- Google Review Button -->
+    <div style="text-align: center; margin: 20px 0;">
+        <a href="https://g.page/r/CdK4epB8pZOJEBM/review" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background-color: #4285F4; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 30px; font-weight: bold; font-family: sans-serif; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <span>⭐ गूगल पर समीक्षा (Review) दें</span>
+        </a>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <h1 id="t-title">आचार्य सुनील जी महाराज</h1>
+        <p id="t-addr">आंजनेय सदनम्, राम सेवक पुरम, राम घाट, अयोध्या धाम</p>
+        <p id="t-sub">🚩 वेदोक्त पूजा, अनुष्ठान, यज्ञ एवं ज्योतिष परामर्श 🚩</p>
+        <div class="trust-badge">⭐ 4.9 / 5.0 गूगल रेटिंग (1500+ सत्यापित भक्त)</div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <a href="index.html" class="active" id="t-nav-home">मुख्य पृष्ठ</a>
+        <a href="pooja-details.html" id="t-nav-pooja">पूजा एवं यज्ञ विधि</a>
+        <a href="astrology.html" id="t-nav-astro">कुंडली एवं ज्योतिष</a>
+        <a href="contact.html" id="t-nav-contact">संपर्क करें</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- 🎤 Voice & Text Search Bar -->
+        <div class="voice-search-container">
+            <input type="text" id="searchInput" class="voice-search-input" placeholder="पूजा या सेवा खोजें..." onkeyup="filterCards()">
+            <button class="btn-mic" onclick="startVoiceSearch()">🎤 बोलें</button>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <h2 id="t-hero-head">🙏 जय श्री राम | अयोध्या धाम 🙏</h2>
+            <p id="t-hero-desc">सनातन वैदिक परंपरा के द्वारा सभी प्रकार के यज्ञ, अनुष्ठान, ग्रह शांति एवं कुंडली विश्लेषण के लिए संपर्क करें।</p>
+            <br>
+            <button class="btn-call" onclick="openSankalpModal()">🪔 ऑनलाइन संकल्प बुकिंग</button>
+            <button class="btn-call" style="background: var(--saffron);" onclick="openCertModal()">📜 ई-संकल्प पत्र डाउनलोड</button>
+            <a href="tel:9453459459" class="btn-call" id="t-hero-call">📞 अभी कॉल करें: 9453459459</a>
+        </div>
+
+        <!-- 🎥 Online Live Video Pooja Booking Banner -->
+        <div class="quiz-box" style="border-color: #25D366; background: #F4FBF7;">
+            <h3 style="color: #128C7E;">🎥 ऑनलाइन ई-पूजा एवं लाइव वीडियो संकल्प</h3>
+            <p style="font-size: 13px; color: #444; margin: 5px 0;">
+                यदि आप अयोध्या धाम नहीं आ सकते, तो घर बैठे ज़ूम / व्हाट्सएप वीडियो कॉल द्वारा आचार्य जी से लाइव पूजा एवं संकल्प करवाएं।
+            </p>
+            <button class="btn-wa" onclick="openSankalpModal('ऑनलाइन लाइव वीडियो पूजा')">📹 लाइव वीडियो पूजा बुक करें</button>
+        </div>
+
+        <!-- 📿 108 Digital Jaap Mala Counter -->
+        <div class="mala-counter-box">
+            <h3>📿 डिजिटल नाम एवं मंत्र जाप माला</h3>
+            <p style="font-size: 12px; opacity: 0.9;">प्रत्येक स्पर्श पर 1 बार गिनती बढ़ेगी (अधिकतम: 108)</p>
+            <div class="mala-count-display"><span id="japCount">0</span> / 108</div>
+            <button class="btn-tap-counter" onclick="addJapCount()">🌸 स्पर्श करें (जाप करें)</button>
+            <br>
+            <button class="btn-reset" onclick="resetJapCount()">🔄 रीसेट करें</button>
+            <p id="malaCompleteMsg" style="color: var(--gold); font-weight: bold; margin-top: 10px; display: none;">🎉 साधु! आपकी 108 जाप माला पूर्ण हुई! 🙏</p>
+        </div>
+
+        <!-- 📅 Live Daily Panchang Widget -->
+        <div class="panchang-box">
+            <h3>📅 आज का लाइव पंचांग एवं शुभ मुहूर्त</h3>
+            <p style="text-align:center; font-size: 12px; color: var(--maroon); font-weight: bold; margin-bottom: 8px;" id="liveDateDisplay">आज की तिथि लोड हो रही है...</p>
+            <div class="panchang-grid">
+                <div class="panchang-item"><strong>तिथि / पक्ष</strong><span id="p-tithi">गणना जारी...</span></div>
+                <div class="panchang-item"><strong>शुभ मुहूर्त</strong><span>अभिजित मुहूर्त</span></div>
+                <div class="panchang-item"><strong>राहु काल</strong><span id="p-rahukaal">01:30 PM - 03:00 PM</span></div>
+                <div class="panchang-item"><strong>स्थान</strong><span>अयोध्या धाम</span></div>
+            </div>
+        </div>
+
+        <!-- 🔮 Quick Dosh Checker Quiz -->
+        <div class="quiz-box">
+            <h3 style="color: var(--maroon); font-size: 16px;">🔮 त्वरित दोष परीक्षण (कुंडली क्विज़)</h3>
+            <p style="font-size: 12px; color: #555; margin-bottom: 8px;">क्या आपके बने-बनाये कार्यों में रुकावट आती है या स्वप्न में सर्प दिखते हैं?</p>
+            <button class="quiz-btn" onclick="checkDosh('काल सर्प / राहु दोष')">हाँ</button>
+            <button class="quiz-btn" onclick="checkDosh('नवग्रह अशुभता')">नहीं</button>
+            <div id="quizResult" style="display:none; margin-top:10px; font-weight:bold; color:var(--maroon);"></div>
+        </div>
+
+        <!-- 💍 Ratna Suggester -->
+        <div class="quiz-box">
+            <h3>💍 रत्न सुझाव (भाग्यशाली रत्न परामर्श)</h3>
+            <select id="ratnaGoal" style="width:100%; padding:8px; margin: 8px 0;">
+                <option value="माणिक्य (Ruby)">करियर एवं सरकारी कार्य (सूर्य दोष)</option>
+                <option value="मोती (Pearl)">मानसिक शांति एवं स्वास्थ्य (चंद्र दोष)</option>
+                <option value="पुखराज (Yellow Sapphire)">विवाह, धन एवं ज्ञान (गुरु दोष)</option>
+                <option value="नीलम / नीलंबरी">व्यापार एवं शनि शांति</option>
+            </select>
+            <button class="quiz-btn" onclick="suggestRatna()">रत्न सुझाव प्राप्त करें</button>
+            <div id="ratnaResult" style="display:none; margin-top:10px; font-weight:bold; color:var(--maroon);"></div>
+        </div>
+
+        <!-- 👩‍❤️‍👨 Guna Milan & Muhurat Request -->
+        <div class="quiz-box">
+            <h3>👩‍❤️‍👨 गुण मिलान एवं शुभ मुहूर्त अनुरोध</h3>
+            <input type="text" id="m_name" placeholder="आपका नाम" style="width:100%; padding:8px; margin-bottom:8px;">
+            <select id="m_type" style="width:100%; padding:8px; margin-bottom:8px;">
+                <option value="कुंडली मिलान / गुण मिलान">गुण मिलान (कुंडली मिलान)</option>
+                <option value="गृह प्रवेश मुहूर्त">गृह प्रवेश मुहूर्त</option>
+                <option value="विवाह / सगाई मुहूर्त">विवाह / सगाई मुहूर्त</option>
+                <option value="नवीन व्यापार शुरुआत मुहूर्त">नवीन व्यापार मुहूर्त</option>
+            </select>
+            <button class="btn-wa" style="width:100%;" onclick="submitMuhuratRequest()">📲 व्हाट्सएप पर अनुरोध करें</button>
+        </div>
+
+        <!-- 🔥 Major Services Highlights -->
+        <h2 class="section-title" id="t-sec-services">🔥 मुख्य पूजा एवं अनुष्ठान सेवाएं</h2>
+        <div class="grid" id="servicesGrid">
+            
+            <div class="card" data-title="यज्ञ महायज्ञ">
+                <span class="badge-video">🎥 लाइव वीडियो कॉल उपलब्ध</span>
+                <h3 id="t-p1-title">यज्ञ एवं महायज्ञ</h3>
+                <p id="t-p1-desc">मनोरथ सिद्धि और ग्रह शांति के लिए वैदिक रीति द्वारा महायज्ञ।</p>
+                <button class="btn-samagri" onclick="openSamagriModal('यज्ञ', 'हवन सामग्री, देसी घी, आम की लकड़ी, पंचामृत, कपूर, रोली, अक्षत')">📋 सामग्री सूची</button>
+                <button class="btn-call" onclick="openSankalpModal('यज्ञ')">🪔 संकल्प बुक करें</button>
+            </div>
+
+            <div class="card" data-title="महामृत्युंजय जाप शिव">
+                <span class="badge-video">🎥 लाइव वीडियो कॉल उपलब्ध</span>
+                <h3 id="t-p2-title">महामृत्युंजय जाप</h3>
+                <p id="t-p2-desc">आरोग्य प्राप्ति, स्वास्थ्य लाभ और अल्पायु दोष निवारण हेतु जाप।</p>
+                <button class="btn-samagri" onclick="openSamagriModal('महामृत्युंजय', 'रुद्राक्ष माला, दूध, घी, शहद, बेलपत्र, भस्म')">📋 सामग्री सूची</button>
+                <button class="btn-call" onclick="openSankalpModal('महामृत्युंजय')">🪔 संकल्प बुक करें</button>
+            </div>
+
+            <div class="card" data-title="देवी चंडी पाठ दुर्गा">
+                <span class="badge-video">🎥 लाइव वीडियो कॉल उपलब्ध</span>
+                <h3 id="t-p3-title">देवी चंडी पाठ</h3>
+                <p id="t-p3-desc">शत्रु बाधा निवारण और माँ दुर्गा की विशेष कृपा हेतु पाठ।</p>
+                <button class="btn-samagri" onclick="openSamagriModal('चंडी पाठ', 'लाल चुनरी, श्रृंगार सामग्री, नारियल, कुमकुम, हवन सामग्री')">📋 सामग्री सूची</button>
+                <button class="btn-call" onclick="openSankalpModal('चंडी पाठ')">🪔 संकल्प बुक करें</button>
+            </div>
+
+            <div class="card" data-title="नवग्रह शांति ग्रह">
+                <h3 id="t-p4-title">नवग्रह शांति</h3>
+                <p id="t-p4-desc">अशुभ ग्रहों और नक्षत्रों की शांति के लिए विशेष पूजन।</p>
+                <button class="btn-samagri" onclick="openSamagriModal('नवग्रह शांति', 'नवग्रह समिधा, 9 अनाज, 9 रंग के वस्त्र, देसी घी')">📋 सामग्री सूची</button>
+                <button class="btn-call" onclick="openSankalpModal('नवग्रह शांति')">🪔 संकल्प बुक करें</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Modals Overlay -->
+    <div id="certModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeCertModal()">&times;</span>
+            <div class="cert-box">
+                <div style="font-size:18px; font-weight:bold;">🚩 श्री राम संकल्प पत्र 🚩</div>
+                <p style="font-size:12px;">अयोध्या धाम - आचार्य सुनील जी महाराज</p>
+                <hr style="margin:8px 0;">
+                <p>प्रमाणित किया जाता है कि यजमान:</p>
+                <h3 id="certNameDisplay" style="color:var(--maroon); margin:5px 0;">[ यजमान का नाम ]</h3>
+                <p style="font-size:12px;">का शास्त्रीय संकल्प एवं पूजन सफलतापूर्वक अयोध्या धाम में संपन्न कराया गया।</p>
+            </div>
+            <br>
+            <input type="text" id="certInputName" placeholder="अपना नाम लिखें" style="width:100%; padding:8px; margin-bottom:8px;">
+            <button class="btn-call" style="width:100%;" onclick="generateCert()">प्रमाणपत्र जनरेट करें</button>
+            <button class="btn-wa" style="width:100%; margin-top:5px;" onclick="window.print()">🖨️ प्रिंट / सेव करें</button>
+        </div>
+    </div>
+
+    <div id="samagriModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeSamagriModal()">&times;</span>
+            <h3 class="modal-title" id="samagriPoojaTitle">पूजा सामग्री सूची</h3>
+            <ul id="samagriListContent" style="margin-left:20px; font-size:13px;"></ul>
+            <br>
+            <button class="btn-call" style="width:100%; margin-bottom:5px;" onclick="window.print()">🖨️ सामग्री प्रिंट करें</button>
+            <button class="btn-wa" style="width: 100%;" onclick="closeSamagriModal()">ठीक है</button>
+        </div>
+    </div>
+
+    <!-- 🪔 NEW: VIP Booking Token Generator Modal -->
+    <div id="sankalpModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeSankalpModal()">&times;</span>
+            <h3 class="modal-title">🪔 ऑनलाइन संकल्प एवं बुकिंग टोकन</h3>
+            
+            <!-- Booking Form -->
+            <form id="sankalpForm">
+                <div class="form-group-modal"><label>यजमान का नाम:</label><input type="text" id="s_name" placeholder="अपना नाम लिखें" required></div>
+                <div class="form-group-modal"><label>गोत्र:</label><input type="text" id="s_gotra" placeholder="अपना गोत्र लिखें" required></div>
+                <div class="form-group-modal"><label>शहर:</label><input type="text" id="s_city" placeholder="अपना शहर लिखें" required></div>
+                <div class="form-group-modal"><label>पूजा का नाम:</label><input type="text" id="s_pooja" required></div>
+                <button type="button" class="btn-call" style="width: 100%; margin-top: 10px;" onclick="generateBookingToken()">📜 डिजिटल बुकिंग टोकन जनरेट करें</button>
+            </form>
+
+            <!-- Generated Token Invoice (Initially Hidden) -->
+            <div id="tokenInvoiceBox" style="display: none; margin-top: 15px; background: #fff8e7; border: 2px dashed #8b0000; padding: 15px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 16px; font-weight: bold; color: #8b0000;">🚩 अयोध्या धाम - संकल्प बुकिंग टोकन 🚩</div>
+                <div style="font-size: 11px; color: #666; margin-bottom: 8px;">आचार्य सुनील जी महाराज | पावन श्री राम नगरी</div>
+                <hr style="border-top: 1px dashed #d4af37;">
+                <div style="font-size: 13px; text-align: left; margin: 10px 0; line-height: 1.8;">
+                    <strong>टोकन क्र. (Token No):</strong> <span id="t_no" style="color: #8b0000; font-weight: bold;"></span><br>
+                    <strong>यजमान का नाम:</strong> <span id="t_name"></span><br>
+                    <strong>गोत्र:</strong> <span id="t_gotra"></span><br>
+                    <strong>शहर:</strong> <span id="t_city"></span><br>
+                    <strong>पूजा / अनुष्ठान:</strong> <span id="t_pooja" style="color: #8b0000; font-weight: bold;"></span><br>
+                    <strong>स्थिति:</strong> <span style="color: green; font-weight: bold;">✓ संकल्प दर्ज (Pending Confirmation)</span>
+                </div>
+                <hr style="border-top: 1px dashed #d4af37;">
+                <div class="btn-group-card" style="display: flex; gap: 8px; justify-content: center; margin-top: 10px;">
+                    <button class="btn-wa" onclick="submitTokenToWhatsApp()">📲 व्हाट्सएप पर टोकन भेजें</button>
+                    <button class="btn-call" style="background: #555;" onclick="window.print()">🖨️ प्रिंट / सेव करें</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Floating Contact Icons -->
+    <div class="floating-contact">
+        <a href="https://wa.me/919453459459?text=Pranam%20Aacharya%20Ji," class="float-btn float-wa">💬</a>
+        <a href="tel:9453459459" class="float-btn float-call">📞</a>
+    </div>
+
+    <!-- Live Social Proof Ticker -->
+    <div id="socialProof" class="social-proof-ticker">
+        🔔 <span id="proofText">राहुल (दिल्ली) ने महामृत्युंजय जाप बुक किया।</span>
+    </div>
+
+    <footer>
+        <p>© आचार्य सुनील जी महाराज - अयोध्या धाम। सर्वाधिकार सुरक्षित।</p>
+    </footer>
+
+    <!-- All Functions Synchronized JavaScript -->
+    <script>
+        function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+
+        let counterVal = 0;
+        function addJapCount() {
+            if(counterVal < 108) {
+                counterVal++;
+                document.getElementById('japCount').innerText = counterVal;
+                if(counterVal === 108) document.getElementById('malaCompleteMsg').style.display = "block";
+            }
+        }
+        function resetJapCount() {
+            counterVal = 0;
+            document.getElementById('japCount').innerText = counterVal;
+            document.getElementById('malaCompleteMsg').style.display = "none";
+        }
+
+        function updateLivePanchang() {
+            const now = new Date();
+            document.getElementById('liveDateDisplay').innerText = "आज का दिन: " + now.toLocaleDateString('hi-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            const tithis = ["प्रतिपदा", "द्वितीया", "तृतीया", "चतुर्थी", "पंचमी", "षष्ठी", "सप्तमी", "अष्टमी", "नवमी", "दशमी", "एकादशी", "द्वादशी", "त्रयोदशी", "चतुर्दशी", "पूर्णिमा / अमावस्या"];
+            const dayNum = now.getDate();
+            document.getElementById('p-tithi').innerText = tithis[dayNum % 15] + " (" + ((dayNum <= 15) ? "शुक्ल पक्ष" : "कृष्ण पक्ष") + ")";
+            const rahuTimes = ["04:30 PM - 06:00 PM", "07:30 AM - 09:00 AM", "03:00 PM - 04:30 PM", "12:00 PM - 01:30 PM", "01:30 PM - 03:00 PM", "10:30 AM - 12:00 PM", "09:00 AM - 10:30 AM"];
+            document.getElementById('p-rahukaal').innerText = rahuTimes[now.getDay()];
+        }
+        updateLivePanchang();
+
+        function checkDosh(type) {
+            var res = document.getElementById("quizResult");
+            res.style.display = "block";
+            res.innerHTML = "⚠️ आपकी कुंडली में <u>" + type + "</u> के लक्षण हैं। सटीक समाधान के लिए आचार्य जी से <a href='astrology.html'>कुंडली परामर्श</a> लें।";
+        }
+
+        function suggestRatna() {
+            let g = document.getElementById('ratnaGoal').value;
+            let res = document.getElementById('ratnaResult');
+            res.style.display = "block";
+            res.innerHTML = "💎 आपके लिए <u>" + g + "</u> शुभ रहेगा। इसकी अभिमंत्रित शुद्धता के लिए आचार्य जी से व्हाट्सएप पर संपर्क करें।";
+        }
+
+        /* 🪔 VIP Booking Token Functions */
+        function openSankalpModal(poojaName) {
+            document.getElementById('s_pooja').value = poojaName ? poojaName : "यज्ञ / अनुष्ठान";
+            document.getElementById('sankalpForm').style.display = 'block';
+            document.getElementById('tokenInvoiceBox').style.display = 'none';
+            document.getElementById('sankalpModal').style.display = 'flex';
+        }
+        function closeSankalpModal() { 
+            document.getElementById('sankalpModal').style.display = 'none'; 
+        }
+
+        function generateBookingToken() {
+            var n = document.getElementById('s_name').value;
+            var g = document.getElementById('s_gotra').value;
+            var c = document.getElementById('s_city').value;
+            var p = document.getElementById('s_pooja').value;
+
+            if(!n || !g || !c) { 
+                alert('कृपया सभी आवश्यक विवरण भरें!'); 
+                return; 
+            }
+
+            // Automatic Token Number Generate (Random 5 Digit)
+            var tokenNum = "AYD-" + Math.floor(10000 + Math.random() * 90000);
+
+            document.getElementById('t_no').innerText = tokenNum;
+            document.getElementById('t_name').innerText = n;
+            document.getElementById('t_gotra').innerText = g;
+            document.getElementById('t_city').innerText = c;
+            document.getElementById('t_pooja').innerText = p;
+
+            // Hide Form and Show Generated Token
+            document.getElementById('sankalpForm').style.display = 'none';
+            document.getElementById('tokenInvoiceBox').style.display = 'block';
+        }
+
+        function submitTokenToWhatsApp() {
+            var token = document.getElementById('t_no').innerText;
+            var n = document.getElementById('t_name').innerText;
+            var g = document.getElementById('t_gotra').innerText;
+            var c = document.getElementById('t_city').innerText;
+            var p = document.getElementById('t_pooja').innerText;
+
+            var msg = "Pranam Aacharya Ji, Maine Website Se Pooja Token Generate Kiya Hai:%0A%0A" +
+                      "🎟️ *Token No:* " + token + "%0A" +
+                      "👤 *Yajman:* " + n + "%0A" +
+                      "🧬 *Gotra:* " + g + "%0A" +
+                      "📍 *City:* " + c + "%0A" +
+                      "🪔 *Pooja:* " + p + "%0A%0A" +
+                      "Kripya Confirm Karein.";
+
+            window.open("https://wa.me/919453459459?text=" + msg, '_blank');
+            closeSankalpModal();
+        }
+
+        function submitMuhuratRequest() {
+            let n = document.getElementById('m_name').value;
+            let t = document.getElementById('m_type').value;
+            if(!n) { alert('कृपया नाम भरें!'); return; }
+            window.open("https://wa.me/919453459459?text=Pranam%20Aacharya%20Ji,%20Mera%20Naam%20" + n + "%20hai.%20Mujhe%20" + t + "%20ki%20jaankari%20chahiye.", '_blank');
+        }
+
+        function openCertModal() { document.getElementById('certModal').style.display = 'flex'; }
+        function closeCertModal() { document.getElementById('certModal').style.display = 'none'; }
+        function generateCert() {
+            let val = document.getElementById('certInputName').value;
+            if(val) document.getElementById('certNameDisplay').innerText = val;
+        }
+
+        function openSamagriModal(title, str) {
+            document.getElementById('samagriPoojaTitle').innerText = title + " सामग्री";
+            var listHtml = ""; str.split(',').forEach(item => { listHtml += "<li>" + item.trim() + "</li>"; });
+            document.getElementById('samagriListContent').innerHTML = listHtml;
+            document.getElementById('samagriModal').style.display = 'flex';
+        }
+        function closeSamagriModal() { document.getElementById('samagriModal').style.display = 'none'; }
+
+        function filterCards() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('#servicesGrid .card').forEach(card => {
+                let title = card.getAttribute('data-title').toLowerCase();
+                card.style.display = title.includes(input) ? 'block' : 'none';
+            });
+        }
+        function startVoiceSearch() {
+            if ('webkitSpeechRecognition' in window) {
+                let recognition = new webkitSpeechRecognition();
+                recognition.lang = 'hi-IN';
+                recognition.start();
+                recognition.onresult = function(event) {
+                    let text = event.results[0][0].transcript;
+                    document.getElementById('searchInput').value = text;
+                    filterCards();
+                };
+            } else { alert('व्हाइस सर्च क्रोम मोबाइल ब्राउज़र पर समर्थित है।'); }
+        }
+
+        const bookings = [
+            "अमित (लखनऊ) ने काल सर्प दोष पूजा बुक की।",
+            "सुनीता (जयपुर) ने रुद्राभिषेक बुक किया।",
+            "राजेश (मुंबई) ने कुंडली विश्लेषण परामर्श लिया।",
+            "अनिल (बेंगलुरु) ने वास्तु शांति पूजा बुक की।"
+        ];
+        let bIndex = 0;
+        setInterval(() => {
+            let ticker = document.getElementById("socialProof");
+            document.getElementById("proofText").innerText = bookings[bIndex];
+            ticker.style.display = "block";
+            setTimeout(() => { ticker.style.display = "none"; }, 4000);
+            bIndex = (bIndex + 1) % bookings.length;
+        }, 9000);
+    </script>
+
+    <!-- Google Multi-Language Translator Script -->
+    <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'hi',
+        includedLanguages: 'hi,en,mr,gu,bn,pa,te,ta,kn,ml,or,as,ne,sa',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>

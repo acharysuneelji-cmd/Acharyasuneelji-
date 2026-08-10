@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कुंडली एवं ज्योतिष परामर्श | आचार्य सुनील जी महाराज - अयोध्या धाम</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Multi-State Language Switcher Styling */
+        .lang-switch-bar {
+            background: #8b0000;
+            color: #ffffff;
+            padding: 10px 15px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid #ffd700;
+        }
+        .lang-box-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        #google_translate_element {
+            display: inline-block !important;
+        }
+        .goog-te-gadget-simple {
+            background-color: #ffffff !important;
+            border: 1px solid #ffd700 !important;
+            padding: 4px 8px !important;
+            border-radius: 6px !important;
+            font-family: inherit !important;
+            cursor: pointer !important;
+        }
+        .goog-te-gadget-simple .goog-te-menu-value span {
+            color: #333333 !important;
+            font-weight: bold !important;
+            font-size: 13px !important;
+        }
+        .goog-te-gadget-icon { display: none !important; }
+        .goog-te-banner-frame { display: none !important; }
+        body { top: 0px !important; }
+
+        .astro-form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid var(--gold);
+            max-width: 600px;
+            margin: 20px auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: var(--maroon);
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .btn-submit {
+            background: var(--saffron);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🌐 Multi-State Google Language Bar & Dark Mode -->
+    <div class="lang-switch-bar">
+        <div class="lang-box-container">
+            <span style="font-weight: bold; font-size: 14px; color: #ffd700;">🌐 भाषा चुनें (Select Language):</span>
+            <div id="google_translate_element"></div>
+        </div>
+        <button class="lang-btn" style="background: #ffd700; color: #000; border: none; padding: 6px 12px; border-radius: 4px; font-weight: bold; cursor: pointer;" onclick="toggleDarkMode()">🌙 डार्क / लाइट</button>
+    </div>
+
+    <header>
+        <h1>आचार्य सुनील जी महाराज</h1>
+        <p>आंजनेय सदनम्, राम सेवक पुरम, राम घाट, अयोध्या धाम</p>
+        <p>🔮 जन्मकुंडली विश्लेषण, नवीन जन्म पत्रिका निर्माण एवं हस्तरेखा परामर्श 🔮</p>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <a href="index.html">मुख्य पृष्ठ</a>
+        <a href="pooja-details.html">पूजा एवं यज्ञ विधि</a>
+        <a href="astrology.html" class="active">कुंडली एवं ज्योतिष</a>
+        <a href="contact.html">संपर्क करें</a>
+    </nav>
+
+    <div class="container">
+        
+        <h2 class="section-title">🔮 ज्योतिष एवं कुंडली सेवाएं</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>📜 जन्मकुंडली विश्लेषण</h3>
+                <p>आपकी जन्मपत्री का सटीक विश्लेषण, ग्रह दशा, एवं जीवन में आने वाली समस्याओं का वेदोक्त शास्त्रीय समाधान।</p>
+            </div>
+            <div class="card">
+                <h3>📝 नवीन कुंडली निर्माण</h3>
+                <p>नवजात शिशु या स्वयं की शुद्ध एवं सटीक वैदिक जन्म पत्रिका (कुंडली) बनवाएं।</p>
+            </div>
+            <div class="card">
+                <h3>✋ हस्तरेखा परामर्श</h3>
+                <p>हाथ की रेखाओं और चिन्हों का अध्ययन करके भविष्य, विवाह, एवं करियर का सटीक मार्गदर्शन।</p>
+            </div>
+        </div>
+
+        <!-- Online Kundli Form -->
+        <h2 class="section-title">📝 ऑनलाइन ज्योतिष परामर्श फ़ॉर्म</h2>
+        <div class="astro-form">
+            <p style="font-size: 13px; color: #666; margin-bottom: 15px; text-align: center;">
+                नीचे अपना विवरण भरें, यह सीधे आचार्य सुनील जी के व्हाट्सएप पर प्रेषित हो जाएगा।
+            </p>
+            
+            <form id="kundliForm">
+                <div class="form-group">
+                    <label>आपका नाम (पूरा नाम):</label>
+                    <input type="text" id="name" placeholder="अपना नाम लिखें" required>
+                </div>
+
+                <div class="form-group">
+                    <label>सेवा चुनें (Select Service):</label>
+                    <select id="service">
+                        <option value="Kundli Vishleshan">जन्मकुंडली विश्लेषण</option>
+                        <option value="Kundli Nirman">नवीन कुंडली निर्माण</option>
+                        <option value="Hastarekha Paramarsh">हस्तरेखा परामर्श</option>
+                        <option value="Match Making / Guna Milan">गुण मिलान / विवाह मैचिंग</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>जन्म तिथि (Date of Birth):</label>
+                    <input type="date" id="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label>जन्म समय (Time of Birth):</label>
+                    <input type="time" id="tob" required>
+                </div>
+
+                <div class="form-group">
+                    <label>जन्म स्थान (Place of Birth):</label>
+                    <input type="text" id="pob" placeholder="शहर / जिले का नाम" required>
+                </div>
+
+                <div class="form-group">
+                    <label>आपका प्रश्न / समस्या (Your Question):</label>
+                    <textarea id="question" rows="3" placeholder="करियर, स्वास्थ्य, विवाह, व्यापार आदि से संबंधित प्रश्न लिखें..."></textarea>
+                </div>
+
+                <button type="button" class="btn-submit" onclick="sendToWhatsApp()">📲 व्हाट्सएप पर सबमिट करें</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Floating Contact Icons -->
+    <div class="floating-contact">
+        <a href="https://wa.me/919453459459?text=Pranam%20Aacharya%20Ji," class="float-btn float-wa">💬</a>
+        <a href="tel:9453459459" class="float-btn float-call">📞</a>
+    </div>
+
+    <footer>
+        <p>© आचार्य सुनील जी महाराज - अयोध्या धाम। सर्वाधिकार सुरक्षित।</p>
+    </footer>
+
+    <!-- Dark Mode Toggle Function -->
+    <script>
+        function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+
+        function sendToWhatsApp() {
+            var name = document.getElementById('name').value;
+            var service = document.getElementById('service').value;
+            var dob = document.getElementById('dob').value;
+            var tob = document.getElementById('tob').value;
+            var pob = document.getElementById('pob').value;
+            var question = document.getElementById('question').value;
+
+            if(!name || !dob || !pob) {
+                alert('कृपया सभी ज़रूरी विवरण भरें!');
+                return;
+            }
+
+            var message = "Pranam Aacharya Suneel Ji Maharaj,%0A%0AMujhe Jyotish Paramarsh Chahiye:%0A" +
+                "👤 *Naam:* " + name + "%0A" +
+                "🔮 *Seva:* " + service + "%0A" +
+                "📅 *Janam Tithi:* " + dob + "%0A" +
+                "⏰ *Janam Samay:* " + tob + "%0A" +
+                "📍 *Janam Sthan:* " + pob + "%0A" +
+                "❓ *Prasna:* " + question;
+
+            var whatsappUrl = "https://wa.me/919453459459?text=" + message;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+
+    <!-- Google Multi-Language Translator Script -->
+    <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'hi',
+        includedLanguages: 'hi,en,mr,gu,bn,pa,te,ta,kn,ml,or,as,ne,sa',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
